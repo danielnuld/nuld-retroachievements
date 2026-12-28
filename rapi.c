@@ -469,6 +469,14 @@ int main(void)
 	unsigned size;
 	int nok;
 	unsigned char taken[2];
+	{ // an accent sent as it is, not as \\u: the text keeps its size and the achievement after it is still there
+		char js[] = "{\"Success\":true,\"GameId\":9,\"Sets\":[{\"Achievements\":["
+			"{\"ID\":1,\"MemAddr\":\"1=1\",\"Title\":\"D\xC3\xB3s \xE2\x88\x9E\",\"Description\":\"x\",\"Points\":5,\"Flags\":3},"
+			"{\"ID\":2,\"MemAddr\":\"1=2\",\"Title\":\"b\",\"Description\":\"x\",\"Points\":5,\"Flags\":3}]}]}";
+		ra_def d2[2];
+		unsigned g2;
+		assert(ra_set_parse(js, strlen(js), &g2, d2, 2) == 2 && !strcmp(d2[0].title, "D\xC3\xB3s \xE2\x88\x9E") && !strcmp(d2[1].mem, "1=2"));
+	}
 	void *blob = racc_compile(in, 2, 160 * 1024, &size, &nok, taken);
 	assert(blob && rac_check(blob, size)); // as the fork's loader checks it
 	assert(blob && nok == 1 && taken[0] && !taken[1] && *(unsigned *)blob == RAC_MAGIC);
