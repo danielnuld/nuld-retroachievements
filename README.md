@@ -2,7 +2,7 @@
 
 An add-on for [NULD](https://github.com/danielnuld/nuld): RetroAchievements without a PC. NULD signs in, downloads a
 game's set, compiles it for the in-game evaluator of NULD's Neutrino fork, and sends what was earned the next time it
-starts with the network. Softcore only. **Not tried on a console yet.**
+starts with the network. Softcore only. **Works on a console: Tekken 5 from an MX4SIO card, unlocks sent to the account.**
 
 NULD builds it in when it is at `addons/retroachievements` (a git submodule there), and builds without it when it is not:
 
